@@ -40,5 +40,4 @@ if __name__ == '__main__':
 
     # model.load_state_dict(torch.load(config.save_path))
     train(config, model, train_iter, dev_iter, test_iter)
-
     # test(config, model, test_iter)

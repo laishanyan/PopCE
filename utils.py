@@ -18,6 +18,7 @@ def build_dataset(config):
                 lin = line.strip()
                 if not lin:
                     continue
+                # image_name, content, label = lin.split('\t')
                 image_name, content, label = lin.split('\t')
                 token = config.tokenizer.tokenize(content)
                 token = [CLS] + token
@@ -25,6 +26,7 @@ def build_dataset(config):
                 mask = []
                 token_ids = config.tokenizer.convert_tokens_to_ids(token)
                 image = Image.open(config.image_path + image_name + '.jpg')
+                # print(image)
                 img = np.array(image)/255.0
                 img = np.transpose(img, (2, 0, 1))
                 if pad_size:
@@ -62,7 +64,7 @@ class DatasetIterater(object):
         # pad前的长度(超过pad_size的设为pad_size)
         seq_len = torch.LongTensor([_[3] for _ in datas]).to(self.device)
         mask = torch.LongTensor([_[4] for _ in datas]).to(self.device)
-        return (img, x, seq_len, mask), y
+        return (img, x, seq_len, mask, y), y
 
     def __next__(self):
         if self.residue and self.index == self.n_batches:
