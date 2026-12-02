@@ -8,12 +8,16 @@ class Config(object):
     def __init__(self, dataset):
         self.model_name = 'PopCE'                                                   # 模型保存名称
         self.train_path = dataset + '/dataset/train.txt'                                # 训练集
+        # self.train_path = '/data/sylai/sylai/MDS/train.txt'                                # 训练集
         self.dev_path = dataset + '/dataset/val.txt'                                    # 验证集
+        # self.dev_path = '/data/sylai/sylai/MDS/val.txt'                                    # 验证集
         self.test_path = dataset + '/dataset/test.txt'                                  # 测试集
+        # self.test_path = '/data/sylai/sylai/MDS/test.txt'                                  # 测试集
         self.dir_path = dataset + '/dataset/dir.txt'                                    # 灾害损失字典
         self.image_path = dataset + '/dataset/images/'
+        # self.image_path = '/data/sylai/sylai/MDS/images/'
         self.class_list = [x.strip() for x in open(
-            dataset + '/dataset/class.txt').readlines()]                                # 类别名单
+            '/data/sylai/sylai/MDS/class.txt').readlines()]                                # 类别名单
         self.save_path = dataset + '/save_dict/' + self.model_name + '.ckpt'         # 模型训练结果
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')   # 设备
 
@@ -23,7 +27,7 @@ class Config(object):
         self.batch_size = 24                                            # mini-batch大小
         self.pad_size = 32                                              # 每句话处理成的长度(短填长切)
         self.img_pad_size = 196                                         # 每张图片处理成的块数
-        self.learning_rate = 5e-7                                       # 学习率
+        self.learning_rate = 1e-6                                       # 学习率
         self.bert_path = './bert_pretrain'
         self.tokenizer = BertTokenizer.from_pretrained(self.bert_path)
         self.hidden_size = 768

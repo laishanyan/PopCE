@@ -9,7 +9,7 @@ class PopulationComplementaryEvolution(nn.Module):
     def __init__(
         self,
         dim: int = 768,
-        pop_size: int = 18,
+        pop_size: int = 12,
         elite_k: int = 4,
         num_offspring: int = 8,
         hidden: int = 256,

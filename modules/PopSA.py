@@ -12,7 +12,7 @@ class PopulationSelectionAggregation(nn.Module):
         hidden: int = 256,
         topk: int = 8,
         use_hard_topk: bool = False,   # True: hard select topk; False: soft weighting over all
-        temperature: float = 1.0,      # softmax temperature for weights
+        temperature: float = 1.1,      # softmax temperature for weights
         dropout: float = 0.1,
         use_layernorm: bool = True,
         learn_fitness_if_missing: bool = True,
